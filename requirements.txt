@@ -1,0 +1,32 @@
+# Core ML dependencies
+numpy<2.0.0
+torch>=2.4.0
+transformers>=4.45.0
+datasets>=2.18.0
+accelerate>=0.30.0
+
+# Training
+trl>=0.12.0
+peft>=0.13.0
+
+# bitsandbytes - Only available on Linux with CUDA
+# Install manually on Linux: pip install bitsandbytes>=0.43.0
+# On macOS, quantization will use different backends
+
+# Unsloth - Only available on Linux with CUDA
+# Install on Linux: pip install unsloth
+# See: https://docs.unsloth.ai/get-started/installing-+-updating/pip-install
+
+# vLLM - Only available on Linux with CUDA
+# Install on Linux: pip install vllm>=0.6.0
+# On macOS, use transformers for inference instead
+
+# Logging & utilities
+wandb
+pyyaml
+tqdm
+openai>=1.0.0
+scikit-learn
+
+# Visualization (optional)
+matplotlib

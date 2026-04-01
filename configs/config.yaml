@@ -1,0 +1,46 @@
+project:
+  name: "lazarus-loop"
+  seed: 42
+  output_dir: "./checkpoints"
+  logging_dir: "./logs"
+
+model:
+  base_model: "Qwen/Qwen-2.5-Math-7B-Instruct"
+  max_seq_length: 2048
+  load_in_4bit: true
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: "none"
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+data:
+  dataset_name: "gsm8k"
+  subset: "main"
+  num_failures_to_generate: 2000
+  mix_ratio: 0.5 # 50% failures, 50% golden traces
+  teacher_model: "gpt-4o-mini" 
+
+training:
+  batch_size: 2
+  grad_accumulation_steps: 4
+  warmup_steps: 50
+  learning_rate: 2.0e-4
+  num_epochs: 1
+  logging_steps: 10
+  optim: "adamw_8bit"
+  weight_decay: 0.01
+  lr_scheduler_type: "linear"
+  special_token: "<|wait|>" # The trigger token
+  enable_validation: true
+  validation_split_ratio: 0.05
+  enable_early_stopping: true
+  early_stopping_patience: 3  # Number of eval rounds without improvement before stopping
+  early_stopping_threshold: 0.01  # Minimum improvement to reset patience
+
+evaluation:
+  max_samples: 500  # Number of test samples to evaluate (use null for full test set)
+  save_examples: 50  # Number of examples to save in results JSON
+  max_new_tokens: 512
